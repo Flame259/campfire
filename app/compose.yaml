@@ -1,0 +1,13 @@
+services:
+  campfire:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:8040:8040"
+    volumes:
+      - campdata:/app/data
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  campdata:

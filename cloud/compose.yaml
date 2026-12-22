@@ -1,0 +1,40 @@
+name: campfire
+services:
+  campfire:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      CAMP_HTTPS: "1"
+      CAMP_BIND: 0.0.0.0
+      CAMP_PORT: "8040"
+      CAMP_DB: sqlite
+      FORWARDED_ALLOW_IPS: "*"
+    volumes:
+      - campdata:/app/data
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8040/',timeout=4).close()"]
+      interval: 20s
+      timeout: 6s
+      retries: 5
+      start_period: 90s
+  proxy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      - campfire
+    environment:
+      CAMP_DOMAIN: ${CAMP_DOMAIN:?Run setup.sh first}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+      - configuration:/config
+volumes:
+  campdata:
+  certificates:
+  configuration:

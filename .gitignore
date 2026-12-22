@@ -1,0 +1,15 @@
+.env
+.campenv/
+.venv/
+data/
+__pycache__/
+*.db
+*.log
+
+*.sqlite*
+*.pem
+*.key
+*.pyc
+.env.*
+!.env.example
+.idea/

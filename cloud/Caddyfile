@@ -1,0 +1,7 @@
+{$CAMP_DOMAIN} {
+    encode gzip
+    request_body {
+        max_size 6MB
+    }
+    reverse_proxy campfire:8040
+}
